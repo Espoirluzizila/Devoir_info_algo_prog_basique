@@ -1,0 +1,41 @@
+DEBUT
+
+  // Coefficients du système
+  a1 ← 2   ; b1 ← 3   ; c1 ← -1   ; d1 ← 5
+  a2 ← 4   ; b2 ← -1  ; c2 ← 5    ; d2 ← 6
+  a3 ← -2  ; b3 ← 7   ; c3 ← 2    ; d3 ← 14
+
+  // Déterminant principal Δ
+  Delta ← a1*(b2*c3 - b3*c2)
+        - b1*(a2*c3 - a3*c2)
+        + c1*(a2*b3 - a3*b2)
+
+  SI Delta = 0 ALORS
+       AFFICHER "Pas de solution unique"
+       FIN
+  FIN SI
+
+  // Déterminants Δx, Δy, Δz
+  DeltaX ← d1*(b2*c3 - b3*c2)
+         - b1*(d2*c3 - d3*c2)
+         + c1*(d2*b3 - d3*b2)
+
+  DeltaY ← a1*(d2*c3 - d3*c2)
+         - d1*(a2*c3 - a3*c2)
+         + c1*(a2*d3 - a3*d2)
+
+  DeltaZ ← a1*(b2*d3 - b3*d2)
+         - b1*(a2*d3 - a3*d2)
+         + d1*(a2*b3 - a3*b2)
+
+  // Solutions
+  x ← DeltaX / Delta
+  y ← DeltaY / Delta
+  z ← DeltaZ / Delta
+
+  AFFICHER "x = ", x
+  AFFICHER "y = ", y
+  AFFICHER "z = ", z
+
+FIN
+

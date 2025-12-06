@@ -1,0 +1,37 @@
+ Programme BASIC - Méthode de Cramer
+
+a1 = 2: b1 = 3: c1 = -1: d1 = 5
+a2 = 4: b2 = -1: c2 = 5: d2 = 6
+a3 = -2: b3 = 7: c3 = 2: d3 = 14
+
+Delta = a1 * (b2 * c3 - b3 * c2) _
+      - b1 * (a2 * c3 - a3 * c2) _
+      + c1 * (a2 * b3 - a3 * b2)
+
+IF Delta = 0 THEN
+    PRINT "Pas de solution unique"
+    END
+END IF
+
+DeltaX = d1 * (b2 * c3 - b3 * c2) _
+       - b1 * (d2 * c3 - d3 * c2) _
+       + c1 * (d2 * b3 - d3 * b2)
+
+DeltaY = a1 * (d2 * c3 - d3 * c2) _
+       - d1 * (a2 * c3 - a3 * c2) _
+       + c1 * (a2 * d3 - a3 * d2)
+
+DeltaZ = a1 * (b2 * d3 - b3 * d2) _
+       - b1 * (a2 * d3 - a3 * d2) _
+       + d1 * (a2 * b3 - a3 * b2)
+
+x = DeltaX / Delta
+y = DeltaY / Delta
+z = DeltaZ / Delta
+
+PRINT "x = "; x
+PRINT "y = "; y
+PRINT "z = "; z
+
+END
+
